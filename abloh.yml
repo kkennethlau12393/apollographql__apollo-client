@@ -1,0 +1,21 @@
+# diff coverage off: needs @vitest/coverage-v8 pinned to your vitest version.
+# `abloh prepare` stages it, or add it as an exact devDependency.
+
+# abloh.yml - read from the PR merge base, so changes are reviewed like code.
+# Keys: https://abloh.dev/docs#policy
+
+# % of mechanical breaks in changed lines your tests must catch.
+threshold: 70
+
+# true: below threshold fails the check. Blocks merges only if also marked
+# required in branch protection.
+enforce: true
+
+# Rebuild recipe for the proof container. Comments name the source file.
+environment:
+  runtimeImage: "node:23.9.0-bookworm-slim@sha256:dcacc1ee3b03a497c2096b0084d3a67b856e777b55ffccfcc76bcdab9cc65906"  # set by you
+  installDirectory: "."
+  setup: ".abloh/setup.sh"  # written by init and yours to edit. Every cold run executes it step by step
+  testCommand: "npm test"   # scripts.test in package.json
+  identityFiles:   # a change here triggers reinstall instead of container reuse
+    - ".npmrc"
